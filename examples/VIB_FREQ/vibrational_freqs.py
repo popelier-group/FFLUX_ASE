@@ -1,5 +1,6 @@
 from ase.io import read, write
 from ase.optimize import BFGS
+from ase.vibrations import Vibrations
 from fflux_calculator import FFLUX
 
 # Define the atomic structure
