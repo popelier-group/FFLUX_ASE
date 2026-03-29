@@ -2,7 +2,7 @@
 
 The repository includes a pre-compiled shared library, libfflux.so, a Calculator for ASE, fflux_calculator.py, and examples for running simulations.
 
-The shared library was compiled using gfortran (GCC 13.2.0) with OpenMP support.
+The shared library was compiled using gfortran (GCC 13.3.0) with OpenMP support.
 
 ## Usage 
 
