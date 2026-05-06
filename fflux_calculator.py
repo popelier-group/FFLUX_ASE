@@ -3,10 +3,11 @@ import ctypes
 import atexit
 import glob
 import os
+from ase.units import Hartree, Bohr
 from ase.calculators.calculator import Calculator, all_changes
 
-Ha2eV = 27.211386245988
-Bohr2ANG = 0.529177210903
+Ha2eV = 1*Hartree #27.211386245988
+Bohr2ANG = 1*Bohr #0.529177210903
 
 # Load the shared library
 lib = ctypes.CDLL("./libfflux.so")
