@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ase-fflux"
+version = "0.1.0"
+description = "ASE plugin for FFLUX"
+requires-python = ">=3.10"
+dependencies = ["ase>=3.22"]
+
+[project.entry-points."ase.plugins"]
+fflux = "ase_fflux.plugin"
