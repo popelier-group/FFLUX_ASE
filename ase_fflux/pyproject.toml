@@ -11,3 +11,6 @@ dependencies = ["ase>=3.22"]
 
 [project.entry-points."ase.plugins"]
 fflux = "ase_fflux.plugin"
+
+[tool.setuptools.package-data]
+ase_fflux = ["libfflux.so"]

@@ -6,7 +6,11 @@ import os
 import numpy as np
 from ase.calculators.calculator import Calculator, all_changes
 from ase.units import Bohr, Hartree
+import importlib.resources as pkg_resources
 
+def _default_lib_path():
+    pkg_dir = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(pkg_dir, 'libfflux.so')
 
 class FfluxProfile:
     """Holds the path to the libfflux.so shared library.
@@ -16,13 +20,14 @@ class FfluxProfile:
     lib_path : str
         Absolute or relative path to ``libfflux.so``.
     """
-
-    def __init__(self, lib_path='./libfflux.so'):
-        self.lib_path = lib_path
+    def __init__(self, lib_path=None):
+        if lib_path is None:
+            lib_path = _default_lib_path()
+        self.lib_path = os.path.realpath(os.path.expanduser(lib_path))
 
     @classmethod
     def from_config(cls, cfg, section_name='fflux'):
-        lib_path = cfg.get(section_name, 'lib_path', fallback='./libfflux.so')
+        lib_path = cfg.get(section_name, 'lib_path', fallback=None)
         return cls(lib_path=lib_path)
 
 
